@@ -4,8 +4,7 @@ import { defineConfig } from 'vitest/config';
 // test-results/test-hub-unit.json, where test-hub matches them with the
 // cards in tests/catalog/. The browser tests stay in test-hub (tests/celtikci).
 export default defineConfig({
-  // The app uses the automatic JSX runtime (no `import React`), like vite.config.js's React plugin.
-  esbuild: { jsx: 'automatic' },
+  // JSX uses the automatic runtime (no `import React`), Vite 8's default.
   test: {
     include: ['tests/**/*.test.{js,mjs,jsx}', 'src/**/*.test.{js,jsx}', 'api/**/*.test.js'],
     environment: 'node',
