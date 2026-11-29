@@ -4,7 +4,7 @@ const sendMail = vi.fn()
 const createTransport = vi.fn(() => ({ sendMail }))
 vi.mock('nodemailer', () => ({ default: { createTransport } }))
 
-const { default: handler } = await import('../../api/contact.js')
+const { default: handler, MAX_LENGTH, RATE_LIMIT, resetRateLimit } = await import('../../api/contact.js')
 
 function makeRes() {
   const res = { statusCode: null, body: null }
@@ -190,5 +190,68 @@ describe('CLT-WEB-018 contact missing SMTP configuration', () => {
     const sent = sendMail.mock.calls[0]?.[0]
     expect(sent?.from ?? '').not.toContain('undefined')
     expect(res.statusCode).toBe(500)
+  })
+})
+
+describe('CLT-WEB-026 contact field length limits', () => {
+  it.each(Object.entries(MAX_LENGTH))('accepts %s at the limit (%i)', async (field, max) => {
+    const value = field === 'email' ? `${'a'.repeat(max - 12)}@example.com` : 'a'.repeat(max)
+    const res = makeRes()
+    await handler(post({ ...valid, [field]: value }), res)
+    expect(res.statusCode).toBe(200)
+  })
+  it.each(Object.entries(MAX_LENGTH))('rejects %s over the limit (%i) without sending', async (field, max) => {
+    const value = field === 'email' ? `${'a'.repeat(max - 11)}@example.com` : 'a'.repeat(max + 1)
+    const res = makeRes()
+    await handler(post({ ...valid, [field]: value }), res)
+    expect(res.statusCode).toBe(422)
+    expect(sendMail).not.toHaveBeenCalled()
+  })
+})
+
+describe('CLT-WEB-027 contact rate limit per IP', () => {
+  const from = (ip) => ({ method: 'POST', body: valid, headers: { 'x-forwarded-for': `${ip}, 10.0.0.1` } })
+  beforeEach(() => resetRateLimit())
+  afterEach(() => { resetRateLimit(); vi.useRealTimers() })
+
+  it('allows the first sends and answers 429 after the limit, without sending', async () => {
+    for (let i = 0; i < RATE_LIMIT.max; i++) {
+      const res = makeRes()
+      await handler(from('203.0.113.5'), res)
+      expect(res.statusCode).toBe(200)
+    }
+    const res = makeRes()
+    await handler(from('203.0.113.5'), res)
+    expect(res.statusCode).toBe(429)
+    expect(res.body.success).toBe(false)
+    expect(sendMail).toHaveBeenCalledTimes(RATE_LIMIT.max)
+  })
+  it('counts each IP separately', async () => {
+    for (let i = 0; i <= RATE_LIMIT.max; i++) await handler(from('203.0.113.5'), makeRes())
+    const res = makeRes()
+    await handler(from('198.51.100.7'), res)
+    expect(res.statusCode).toBe(200)
+  })
+  it('allows sending again after the window passes', async () => {
+    vi.useFakeTimers()
+    for (let i = 0; i <= RATE_LIMIT.max; i++) await handler(from('203.0.113.5'), makeRes())
+    vi.advanceTimersByTime(RATE_LIMIT.windowMs)
+    const res = makeRes()
+    await handler(from('203.0.113.5'), res)
+    expect(res.statusCode).toBe(200)
+  })
+  it('does not count honeypot hits, so bots still get the fake success', async () => {
+    for (let i = 0; i <= RATE_LIMIT.max; i++) {
+      const res = makeRes()
+      await handler({ ...from('203.0.113.9'), body: { ...valid, website: 'x' } }, res)
+      expect(res.statusCode).toBe(200)
+    }
+  })
+  it('does not limit requests without an IP (local runs)', async () => {
+    for (let i = 0; i <= RATE_LIMIT.max; i++) {
+      const res = makeRes()
+      await handler(post(valid), res)
+      expect(res.statusCode).toBe(200)
+    }
   })
 })
