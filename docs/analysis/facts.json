@@ -1,0 +1,120 @@
+{
+  "project": "celtikci-law-firm",
+  "files": 46,
+  "packages": [
+    {
+      "file": "package.json",
+      "name": "celtikci-law-firm",
+      "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "test": "vitest run"
+      },
+      "frameworks": [
+        "React ^18.3.1",
+        "Vite ^5.4.11",
+        "Nodemailer ^10.6.1",
+        "Vitest ^3.2.7"
+      ],
+      "dependencies": 4,
+      "devDependencies": 3
+    }
+  ],
+  "configs": [
+    "vercel.json",
+    "vite.config.js"
+  ],
+  "workflows": [
+    ".github/workflows/test-hub-analyze.yml",
+    ".github/workflows/test-hub.yml"
+  ],
+  "firestore": [],
+  "supabase": null,
+  "routes": [
+    {
+      "route": "/About",
+      "kind": "page",
+      "file": "src/pages/About.jsx"
+    },
+    {
+      "route": "/api/contact",
+      "kind": "api",
+      "file": "api/contact.js"
+    },
+    {
+      "route": "/Contact",
+      "kind": "page",
+      "file": "src/pages/Contact.jsx"
+    },
+    {
+      "route": "/Home",
+      "kind": "page",
+      "file": "src/pages/Home.jsx"
+    }
+  ],
+  "env": [
+    "CONTACT_TO",
+    "SMTP_HOST",
+    "SMTP_PASS",
+    "SMTP_PORT",
+    "SMTP_SECURE",
+    "SMTP_USER"
+  ],
+  "tests": {
+    "files": 0,
+    "maestroFlows": 0,
+    "catalogCards": 9,
+    "idsInTests": []
+  },
+  "tree": [
+    {
+      "dir": ".github",
+      "files": 2
+    },
+    {
+      "dir": ".github/workflows",
+      "files": 2
+    },
+    {
+      "dir": "api",
+      "files": 1
+    },
+    {
+      "dir": "public",
+      "files": 7
+    },
+    {
+      "dir": "public/images",
+      "files": 4
+    },
+    {
+      "dir": "src",
+      "files": 19
+    },
+    {
+      "dir": "src/assets",
+      "files": 1
+    },
+    {
+      "dir": "src/components",
+      "files": 10
+    },
+    {
+      "dir": "src/i18n",
+      "files": 2
+    },
+    {
+      "dir": "src/pages",
+      "files": 3
+    },
+    {
+      "dir": "tests",
+      "files": 9
+    },
+    {
+      "dir": "tests/catalog",
+      "files": 9
+    }
+  ]
+}
