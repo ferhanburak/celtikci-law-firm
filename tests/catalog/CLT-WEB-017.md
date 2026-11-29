@@ -6,7 +6,7 @@ line: web
 type: automated
 priority: medium
 env: unit
-status: failed
+status: passed
 needs_fix: true
 function: api/contact.js#handler
 requirement: FR-003
