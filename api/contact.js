@@ -15,6 +15,15 @@
 import nodemailer from 'nodemailer'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const SEND_ERROR =
+  'Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin veya doğrudan anil@celtikci.av.tr adresine yazın.'
+
+// Form alanları metin olmalı. Nesne veya dizi gelirse null döner; aksi halde
+// String() onu maile "[object Object]" olarak yazardı.
+function textField(value) {
+  if (value === undefined || value === null) return ''
+  return typeof value === 'string' ? value.trim() : null
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -31,13 +40,21 @@ export default async function handler(req, res) {
     return
   }
 
-  const name = String(body.name || '').trim()
-  const email = String(body.email || '').trim()
-  const phone = String(body.phone || '').trim()
-  const message = String(body.message || '').trim()
+  const name = textField(body.name)
+  const email = textField(body.email)
+  const phone = textField(body.phone)
+  const message = textField(body.message)
 
-  if (!name || !EMAIL_RE.test(email) || !message) {
+  if (!name || !email || !EMAIL_RE.test(email) || phone === null || !message) {
     res.status(422).json({ success: false, error: 'Eksik veya hatalı bilgi.' })
+    return
+  }
+
+  // SMTP ayarı eksikse gönderimi hiç deneme: gönderen "<undefined>" olurdu.
+  const missing = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS'].filter((key) => !process.env[key])
+  if (missing.length) {
+    console.error('contact.js eksik SMTP ayarı:', missing.join(', '))
+    res.status(500).json({ success: false, error: SEND_ERROR })
     return
   }
 
@@ -68,9 +85,6 @@ export default async function handler(req, res) {
     res.status(200).json({ success: true })
   } catch (err) {
     console.error('contact.js mail gönderim hatası:', err);
-    res.status(500).json({
-      success: false,
-      error: 'Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin veya doğrudan anil@celtikci.av.tr adresine yazın.',
-    })
+    res.status(500).json({ success: false, error: SEND_ERROR })
   }
 }
