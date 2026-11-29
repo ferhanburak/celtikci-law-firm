@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { StaticRouter } from 'react-router-dom/server.js'
+import { StaticRouter } from 'react-router-dom'
 import { LanguageProvider } from '../../src/i18n/LanguageContext.jsx'
 import Header from '../../src/components/Header.jsx'
 import Contact from '../../src/pages/Contact.jsx'
