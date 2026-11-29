@@ -25,6 +25,44 @@ function textField(value) {
   return typeof value === 'string' ? value.trim() : null
 }
 
+// Alan uzunluk sınırları. Formdaki maxLength değerleriyle aynı (src/pages/Contact.jsx).
+export const MAX_LENGTH = { name: 100, email: 254, phone: 30, message: 5000 }
+
+// Aynı IP adresinden 10 dakikada en çok 5 gönderim. Sayaç her sunucu örneğinin
+// belleğinde tutulur: Vercel aynı anda birden fazla örnek çalıştırabildiği ve
+// örnekler yeniden başlayabildiği için bu kesin bir sınır değil, tek kaynaktan
+// gelen seri denemeleri yavaşlatır.
+export const RATE_LIMIT = { max: 5, windowMs: 10 * 60 * 1000 }
+const recentByIp = new Map()
+
+function clientIp(req) {
+  const forwarded = req.headers?.['x-forwarded-for']
+  const first = Array.isArray(forwarded) ? forwarded[0] : forwarded
+  return String(first || req.headers?.['x-real-ip'] || '').split(',')[0].trim()
+}
+
+function overRateLimit(ip, now = Date.now()) {
+  // IP bilinmiyorsa (yerel çalıştırma, testler) sınır uygulanmaz.
+  if (!ip) return false
+  if (recentByIp.size > 1000) {
+    for (const [key, times] of recentByIp) {
+      if (times.every((t) => now - t >= RATE_LIMIT.windowMs)) recentByIp.delete(key)
+    }
+  }
+  const times = (recentByIp.get(ip) ?? []).filter((t) => now - t < RATE_LIMIT.windowMs)
+  if (times.length >= RATE_LIMIT.max) {
+    recentByIp.set(ip, times)
+    return true
+  }
+  times.push(now)
+  recentByIp.set(ip, times)
+  return false
+}
+
+export function resetRateLimit() {
+  recentByIp.clear()
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.status(405).json({ success: false, error: 'Yalnızca POST istekleri kabul edilir.' })
@@ -40,12 +78,23 @@ export default async function handler(req, res) {
     return
   }
 
+  if (overRateLimit(clientIp(req))) {
+    res.status(429).json({ success: false, error: 'Çok fazla deneme. Lütfen birkaç dakika sonra tekrar deneyin.' })
+    return
+  }
+
   const name = textField(body.name)
   const email = textField(body.email)
   const phone = textField(body.phone)
   const message = textField(body.message)
 
-  if (!name || !email || !EMAIL_RE.test(email) || phone === null || !message) {
+  const tooLong =
+    name?.length > MAX_LENGTH.name ||
+    email?.length > MAX_LENGTH.email ||
+    phone?.length > MAX_LENGTH.phone ||
+    message?.length > MAX_LENGTH.message
+
+  if (!name || !email || !EMAIL_RE.test(email) || phone === null || !message || tooLong) {
     res.status(422).json({ success: false, error: 'Eksik veya hatalı bilgi.' })
     return
   }

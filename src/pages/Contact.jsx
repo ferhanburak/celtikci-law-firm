@@ -101,6 +101,7 @@ function Contact() {
                 placeholder={t.contact.form.namePlaceholder}
                 value={form.name}
                 onChange={handleChange}
+                maxLength={100}
                 required
               />
             </div>
@@ -115,6 +116,7 @@ function Contact() {
                 placeholder={t.contact.form.phonePlaceholder}
                 value={form.phone}
                 onChange={handleChange}
+                maxLength={30}
               />
             </div>
           </div>
@@ -129,6 +131,7 @@ function Contact() {
               placeholder={t.contact.form.emailPlaceholder}
               value={form.email}
               onChange={handleChange}
+              maxLength={254}
               required
             />
           </div>
@@ -144,6 +147,7 @@ function Contact() {
               placeholder={t.contact.form.messagePlaceholder}
               value={form.message}
               onChange={handleChange}
+              maxLength={5000}
               required
             />
           </div>
