@@ -1,23 +1,19 @@
 # Test raporu: celtikci
 
-> Otomatik üretildi · 2026-11-29 · commit `512a71a` · [koşu](https://github.com/ferhanburak/celtikci-law-firm/actions/runs/46322410443)
+> Otomatik üretildi · 2026-11-30
 
 ## Özet
 
-Kritik testler geçiyor; düzeltilecek başka sorunlar var.
+Bütün çalışan testler geçti.
 
 | Durum | Sayı |
 | --- | --- |
-| kaldı | 2 |
-| geçti | 23 |
-| **toplam** | **25** |
+| geçti | 27 |
+| **toplam** | **27** |
 
 ## Çözülmesi gerekenler
 
-| ID | Test | Öncelik | Fonksiyon | Sorun |
-| --- | --- | --- | --- | --- |
-| [CLT-WEB-017](#clt-web-017) | Metin olmayan alanlar reddediliyor | orta | api/contact.js#handler | AssertionError: expected 200 to be 422 // Object.is equality |
-| [CLT-WEB-018](#clt-web-018) | SMTP ayarı eksikken sahte gönderen adresiyle mail gitmiyor | orta | api/contact.js#handler | AssertionError: expected '"Celtikci Law Firm Web Sitesi" <undef…' not to contain 'undefined' |
+Yok.
 
 ## Testler
 
@@ -28,7 +24,6 @@ Kritik testler geçiyor; düzeltilecek başka sorunlar var.
 - **Durum:** geçti
 - **Öncelik:** kritik
 - **Ortam:** local
-- **Bu koşuda:** çalışmadı
 
 **Amaç**
 
@@ -47,7 +42,6 @@ Ziyaretçinin büroya ulaşmasının ana yolu iletişim formu. Form bozulursa m�
 - **Durum:** geçti
 - **Öncelik:** kritik
 - **Ortam:** local
-- **Bu koşuda:** çalışmadı
 
 **Amaç**
 
@@ -64,7 +58,6 @@ Ana sayfa sitenin giriş noktası. Build veya yönlendirme hatası ilk burada g�
 - **Durum:** geçti
 - **Öncelik:** yüksek
 - **Ortam:** local
-- **Bu koşuda:** çalışmadı
 
 **Amaç**
 
@@ -82,7 +75,6 @@ Eksik veya hatalı bilgiyle gönderim yapılmasını önlemek.
 - **Durum:** geçti
 - **Öncelik:** kritik
 - **Ortam:** production
-- **Bu koşuda:** çalışmadı
 
 **Amaç**
 
@@ -100,7 +92,6 @@ celtikci.av.tr adresinin ayakta olduğunu ve iletişim sayfasının doğrudan a�
 - **Durum:** geçti
 - **Öncelik:** kritik
 - **Ortam:** local
-- **Bu koşuda:** çalışmadı
 
 **Amaç**
 
@@ -117,7 +108,6 @@ Formdan gelen mesajın doğru içerikle büroya iletildiğini doğrulamak.
 - **Durum:** geçti
 - **Öncelik:** yüksek
 - **Ortam:** local
-- **Bu koşuda:** çalışmadı
 
 **Amaç**
 
@@ -134,7 +124,6 @@ Gizli alanı dolduran botların büroya spam göndermesini önlemek.
 - **Durum:** geçti
 - **Öncelik:** yüksek
 - **Ortam:** local
-- **Bu koşuda:** çalışmadı
 
 **Amaç**
 
@@ -152,7 +141,6 @@ Tarayıcı doğrulaması atlansa bile eksik veya hatalı verinin e-postaya dön�
 - **Durum:** geçti
 - **Öncelik:** kritik
 - **Ortam:** local
-- **Bu koşuda:** çalışmadı
 
 **Amaç**
 
@@ -170,7 +158,6 @@ Mail sunucusu hata verdiğinde ziyaretçinin bilgilendirilmesini ve sunucu ayrı
 - **Durum:** geçti
 - **Öncelik:** yüksek
 - **Ortam:** local
-- **Bu koşuda:** çalışmadı
 
 **Amaç**
 
@@ -355,7 +342,7 @@ Hata ayrıntıları (kullanıcı/şifre) ziyaretçiye sızmamalı.
 
 **Metin olmayan alanlar reddediliyor**
 
-- **Durum:** kaldı · çözülmesi gerekiyor
+- **Durum:** geçti
 - **Öncelik:** orta
 - **Fonksiyon:** `api/contact.js#handler`
 - **Gereksinim:** FR-003
@@ -374,20 +361,11 @@ JSON gövdesi nesne/dizi taşıyabilir; mail `[object Object]` olarak gitmemeli.
 
 1. Nesne ve dizi değerlerle çağır.
 
-**Hata**
-
-```text
-AssertionError: expected 200 to be 422 // Object.is equality
-    at /home/runner/work/celtikci-law-firm/celtikci-law-firm/tests/unit/contact-api.test.js:176:28
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at file:///home/runner/work/celtikci-law-firm/celtikci-law-firm/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
-```
-
 ### CLT-WEB-018
 
 **SMTP ayarı eksikken sahte gönderen adresiyle mail gitmiyor**
 
-- **Durum:** kaldı · çözülmesi gerekiyor
+- **Durum:** geçti
 - **Öncelik:** orta
 - **Fonksiyon:** `api/contact.js#handler`
 - **Gereksinim:** FR-006
@@ -405,15 +383,6 @@ SMTP_USER tanımsızsa gönderen `<undefined>` olur; yanlış yapılandırma ses
 **Adımlar**
 
 1. SMTP_USER'ı sil ve çağır.
-
-**Hata**
-
-```text
-AssertionError: expected '"Celtikci Law Firm Web Sitesi" <undef…' not to contain 'undefined'
-    at /home/runner/work/celtikci-law-firm/celtikci-law-firm/tests/unit/contact-api.test.js:191:34
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at file:///home/runner/work/celtikci-law-firm/celtikci-law-firm/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
-```
 
 ### CLT-WEB-019
 
@@ -576,3 +545,54 @@ Form tarayıcı doğrulaması ve bot tuzağı için doğru işaretlemeye bağlı
 **Adımlar**
 
 1. Sayfayı sunucu tarafında render edip HTML'i incele.
+
+### CLT-WEB-026
+
+**İletişim alanlarında uzunluk sınırı var**
+
+- **Durum:** geçti
+- **Öncelik:** orta
+- **Fonksiyon:** `api/contact.js#handler`
+- **Gereksinim:** FR-003
+- **Ortam:** unit
+
+**Amaç**
+
+Çok uzun alanlarla gelen istekler mail olarak gönderilmemeli. Sınırlar formdaki `maxLength` değerleriyle aynı.
+
+**Beklenen durum**
+
+- Ad en çok 100, e-posta 254, telefon 30, mesaj 5000 karakter.
+- Sınırdaki değer kabul edilir (200).
+- Sınırı bir karakter aşan değer 422 döner ve mail gönderilmez.
+
+**Adımlar**
+
+1. Her alan için sınırdaki ve sınırı aşan değerle API'yi çağır.
+
+### CLT-WEB-027
+
+**Aynı IP'den seri gönderim sınırlanıyor**
+
+- **Durum:** geçti
+- **Öncelik:** orta
+- **Fonksiyon:** `api/contact.js#handler`
+- **Gereksinim:** FR-003
+- **Ortam:** unit
+
+**Amaç**
+
+Aynı IP adresinden kısa sürede çok sayıda mesaj gönderilmesini yavaşlatmak.
+
+**Beklenen durum**
+
+- Aynı IP'den 10 dakikada ilk 5 gönderim kabul edilir, 6. istek 429 döner ve mail gönderilmez.
+- Farklı IP'ler ayrı sayılır.
+- 10 dakika geçince aynı IP yeniden gönderebilir.
+- Bot tuzağına düşen istekler sayılmaz, botlar yine sahte başarı alır.
+- IP bilgisi olmayan istekler (yerel çalıştırma) sınırlanmaz.
+
+**Adımlar**
+
+1. `x-forwarded-for` başlığıyla aynı IP'den art arda gönder.
+2. Başka bir IP'den ve süre geçtikten sonra tekrar gönder.
