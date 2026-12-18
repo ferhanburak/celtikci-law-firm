@@ -16,8 +16,7 @@ Ana sayfa ve iletişim sayfasında WCAG 2.1 AA kurallarına aykırı yeni bir so
 ## Beklenen
 
 - `/` ve `/iletisim` sayfalarında ciddi (serious) ya da kritik (critical) yeni bir bulgu yok.
-- Bilinen bulgular testi kaldırmaz, raporda not olarak görünür.
-- Daha hafif bulgular da yalnızca not olarak yazılır.
+- Ciddi ya da kritik her bulgu testi kaldırır; daha hafif bulgular raporda not olarak görünür.
 
 ## Adımlar
 
@@ -26,4 +25,4 @@ Ana sayfa ve iletişim sayfasında WCAG 2.1 AA kurallarına aykırı yeni bir so
 
 ## Not
 
-15 Aralık 2026'da bilinen bulgular: alt bilgideki telif satırının ve iletişim formundaki "(opsiyonel)" yazısının renk karşıtlığı düşük. Düzeltildiğinde test-hub'daki `tests/celtikci/local/a11y.spec.mjs` listesinden çıkarılmalı.
+15 Aralık 2026'da bulunan iki renk karşıtlığı sorunu 18 Aralık 2026'da düzeltildi; test-hub'daki bilinen bulgu listesi boş.

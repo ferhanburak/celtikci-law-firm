@@ -24,7 +24,7 @@ function Footer() {
           <a href="tel:+905422872270">+90 (542) 287 2270</a>
         </div>
 
-        <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.35)', whiteSpace: 'nowrap' }}>
+        <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.55)', whiteSpace: 'nowrap' }}>
           © {year} {t.footer.rights}
         </div>
       </div>
