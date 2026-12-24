@@ -6,6 +6,7 @@ export const translations = {
     nav: {
       home: 'Anasayfa',
       contact: 'İletişim',
+      menu: 'Menü',
       cta: 'Randevu Al',
     },
     footer: {
@@ -62,6 +63,7 @@ export const translations = {
     nav: {
       home: 'Home',
       contact: 'Contact',
+      menu: 'Menu',
       cta: 'Book a Consultation',
     },
     footer: {

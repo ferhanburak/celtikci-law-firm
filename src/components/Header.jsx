@@ -91,7 +91,7 @@ function Header() {
 
         <button
           className="nav-burger"
-          aria-label="Menü"
+          aria-label={t.nav.menu}
           onClick={() => setOpen((o) => !o)}
           style={{ display: 'none', flexDirection: 'column', gap: 5 }}
         >
